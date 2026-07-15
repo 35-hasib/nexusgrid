@@ -1,6 +1,12 @@
 const ApiError = require("../utils/ApiError");
 
 function errorHandler(err, req, res, _next) {
+  if (err.message && err.message.startsWith("CORS blocked")) {
+    return res.status(403).json({
+      error: { message: "CORS error: origin not allowed" },
+    });
+  }
+
   if (err instanceof ApiError) {
     return res.status(err.statusCode).json({
       error: {

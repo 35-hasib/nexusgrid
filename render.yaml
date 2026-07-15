@@ -30,3 +30,5 @@ services:
         value: production
       - key: CLIENT_URL
         sync: false
+        # IMPORTANT: Set this to your Vercel URL in the Render dashboard, e.g. https://your-app.vercel.app
+        # This MUST match your frontend origin exactly for CORS to work.

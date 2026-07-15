@@ -29,10 +29,17 @@ async function request<T = any>(
     headers["Content-Type"] = "application/json";
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch (err: any) {
+    throw new ApiError(0, err.message === "Failed to fetch"
+      ? "Failed to connect to server. The API may be waking up from idle — please try again in a minute."
+      : err.message || "Network error");
+  }
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
